@@ -16,6 +16,12 @@ MAX_BYTES = 2_000_000
 MAX_CHARS = 12_000  # keeps requests within free-tier token limits
 
 app = FastAPI(title="URL Summarizer")
+
+origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:5173,https://url-summarizer-86ah.vercel.app",
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip().rstrip("/") for o in origins.split(",") if o.strip()],
