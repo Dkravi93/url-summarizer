@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = import.meta.env.API_URL || "http://localhost:8000";
+const API = import.meta.env.API_URL || "https://url-summarizer-zeta.vercel.app";
 
 export default function App() {
   const [url, setUrl] = useState("");
