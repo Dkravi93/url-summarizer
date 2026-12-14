@@ -18,7 +18,7 @@ MAX_CHARS = 12_000  # keeps requests within free-tier token limits
 app = FastAPI(title="URL Summarizer")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(","),
+    allow_origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5173", "https://url-summarizer-86ah.vercel.app").split(","),
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
